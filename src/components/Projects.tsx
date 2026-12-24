@@ -1,121 +1,77 @@
-
-import React from "react";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ExternalLink, Github } from "lucide-react";
-
 const projects = [
   {
-    id: 1,
     title: "Austin Wheels",
     description:
-      "A website serving the wheelchair-bound community in the Austin Area, providing information about wheelchair-accessible locations and transportation options in the Greater Austin Area.",
-    image: "logoaw.20f707dc47846cab4257 (1).png",
-    technologies: ["React", "JavaScript", "Postman", "Google Maps API", "AWS", "Flask", "Python", "Selenium", "SQlAlchemy"],
-    liveLink: "#",
+      "A full-stack accessibility platform serving 500+ users with real-time information about wheelchair-accessible locations and transportation options in the Greater Austin Area.",
+    technologies: ["React", "Flask", "AWS", "SQLAlchemy", "Google Maps API", "Selenium"],
     repoLink: "https://gitlab.com/Bidhan123/austin-wheels",
+    repoHost: "GitLab",
   },
   {
-    id: 2,
-    title: "AI Data Optimizer",
-    description:
-      "Machine learning model with front end showing an Internet Usage recommender. Helps users optimize their data usage patterns and suggests better plans.",
-    image: "generative-ai-social-1600x627 (1).png",
-    technologies: ["Python", "Flask", "Machine Learning", "HTML/CSS"],
-    liveLink: "#",
-    repoLink: "https://github.com/bibeast123/AI-Data-optimizer",
-  },
-  {
-    id: 3,
-    title: "Recell",
-    description:
-      "Full Stack website marketplace for people to list, discover and safely dispose of electronics. Features secure transactions, user ratings, and environmental impact tracking.",
-    image: "recell im2 (1).png",
-    technologies: ["Angular", "Firebase", "Express", "MongoDB"],
-    liveLink: "#",
-    repoLink: "https://github.com/bibeast123/Recell",
-  },
-  {
-    id: 4,
     title: "March Madness Predictor",
     description:
-      "Machine learning project that aims to predict the outcome of March Madness matchups using historical data found on Kaggle.",
-    image: "download (1).png",
-    technologies: ["Python", "Machine Learning", "pandas", "NumPy", "Matplotlib"],
-    liveLink: "#",
+      "A machine learning model that predicts the outcome of NCAA March Madness matchups with over 62% accuracy, using historical data from Kaggle.",
+    technologies: ["Python", "pandas", "NumPy", "Matplotlib"],
     repoLink: "https://github.com/bibeast123/march_madness_predictor",
+    repoHost: "GitHub",
   },
   {
-    id: 5,
-    title: "Amazon Price Tracker",
+    title: "AI Data Optimizer",
     description:
-      "Automation Web Scraper using Python and Selenium that tracks product prices on Amazon and alerts users when prices drop below their target.",
-    image: "download (2).png",
-    technologies: ["Python", "Selenium", "Web Scraping", "Automation"],
-    liveLink: "#",
-    repoLink: "https://github.com/bibeast123/AmazonPriceTracker",
+      "A machine learning model with a web front end that recommends internet plans. It helps people optimize their data usage and suggests better plans.",
+    technologies: ["Python", "Flask", "HTML/CSS"],
+    repoLink: "https://github.com/bibeast123/AI-Data-optimizer",
+    repoHost: "GitHub",
   },
   {
-    id: 6,
+    title: "Recell",
+    description:
+      "A marketplace where people can list, discover and safely dispose of electronics, with secure transactions, user ratings and environmental impact tracking.",
+    technologies: ["Angular", "Firebase", "Express", "MongoDB"],
+    repoLink: "https://github.com/bibeast123/Recell",
+    repoHost: "GitHub",
+  },
+  {
     title: "Tuner",
     description:
-      "Takes in audio input from wav files and displays back what note is being played. Built using a custom OS system with real-time audio processing.",
-    image: "https://images.unsplash.com/photo-1513829596324-4bb2800c5efb",
-    technologies: ["C/C++", "Custom OS", "Audio Processing", "DSP"],
-    liveLink: "#",
-    repoLink: "hhttps://github.com/bibeast123/Tuner",
+      "Takes in audio from wav files and displays the note being played. Built on a custom operating system with real-time audio processing.",
+    technologies: ["C/C++", "Custom OS", "DSP"],
+    repoLink: "https://github.com/bibeast123/Tuner",
+    repoHost: "GitHub",
+  },
+  {
+    title: "Amazon Price Tracker",
+    description:
+      "A web scraper that tracks product prices on Amazon and alerts people when a price drops below their target.",
+    technologies: ["Python", "Selenium"],
+    repoLink: "https://github.com/bibeast123/AmazonPriceTracker",
+    repoHost: "GitHub",
   },
 ];
 
 const Projects = () => {
   return (
-    <section id="projects" className="bg-secondary/50 py-20 md:py-12">
-      <div className="section-container">
-        <h2 className="section-title">My Projects</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <section id="projects" className="bg-secondary">
+      <div className="wrap py-16 sm:py-24">
+        <h2 className="section-title">Projects</h2>
+        <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
           {projects.map((project) => (
-            <Card
-              key={project.id}
-              className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow flex flex-col h-full"
-            >
-              <div className="aspect-video w-full overflow-hidden bg-muted">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <CardHeader>
-                <h3 className="text-xl font-bold">{project.title}</h3>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech) => (
-                    <Badge key={tech} variant="outline">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-              <CardFooter className="mt-auto pt-4">
-                <div className="flex gap-4 w-full">
-                  <Button
-                    variant="outline"
-                    className="flex-1"
-                    asChild
-                  >
-                    <a href={project.repoLink} target="_blank" rel="noopener noreferrer">
-                      <Github size={16} className="mr-2" />
-                      GitHub
-                    </a>
-                  </Button>
-                </div>
-              </CardFooter>
-            </Card>
+            <article key={project.title} className="rule-draw">
+              <h3 className="text-2xl">{project.title}</h3>
+              <p className="mt-3 max-w-lg leading-relaxed">{project.description}</p>
+              <p className="mt-3 text-muted-foreground">
+                {project.technologies.join(", ")}
+              </p>
+              <a
+                href={project.repoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} code on ${project.repoHost}`}
+                className="text-link mt-4 inline-block font-medium"
+              >
+                Code on {project.repoHost}
+              </a>
+            </article>
           ))}
         </div>
       </div>

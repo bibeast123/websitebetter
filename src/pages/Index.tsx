@@ -1,10 +1,9 @@
-
-import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Results from "@/components/Results";
 import Experience from "@/components/Experience";
-import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 
 const Index = () => {
@@ -13,17 +12,15 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
+        <Results />
         <Experience />
-        <Skills />
         <Projects />
+        <Skills />
         <Contact />
       </main>
-      <footer className="bg-primary text-primary-foreground py-8">
-        <div className="container text-center">
-          <p>© {new Date().getFullYear()} Bidhan Devkota | Portfolio</p>
-          <p className="text-sm mt-2 text-primary-foreground/80">
-            Designed and built with ❤️
-          </p>
+      <footer className="bg-primary pb-8 text-primary-foreground/70">
+        <div className="wrap">
+          <p>© {new Date().getFullYear()} Bidhan Devkota</p>
         </div>
       </footer>
     </div>

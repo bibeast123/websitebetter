@@ -1,78 +1,42 @@
-
-import React from "react";
-import { Button } from "@/components/ui/button";
-import { ArrowDownCircle } from "lucide-react";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/lib/links";
 
 const Hero = () => {
-  const scrollToExperience = () => {
-    const element = document.getElementById("experience");
-    element?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section id="about" className="min-h-screen flex items-center pt-16">
-      <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="order-2 lg:order-1">
-            <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-              Hi, I'm <span className="text-primary">Bidhan Devkota</span>
-            </h1>
-            <h2 className="text-2xl sm:text-3xl font-medium text-foreground/80 mb-6">
-              Software Engineer
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-lg">
-              Computer Science student at the University of Texas at Austin. 
-              Passionate about exploring diverse areas of technology, from full-stack 
-              development to AI and machine learning.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button
-                size="lg"
-                className="rounded-full"
-                onClick={scrollToExperience}
-              >
-                View My Work
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="rounded-full"
-                asChild
-              >
-                <a href="#contact">Get In Touch</a>
-              </Button>
-            </div>
+    <section id="about" className="wrap py-12 sm:py-16 lg:py-20">
+      <div className="grid items-center gap-10 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_24rem] lg:gap-16">
+        <div>
+          <h1 className="enter text-5xl leading-none sm:text-6xl lg:text-8xl">
+            Bidhan Devkota
+          </h1>
+          <p className="enter [animation-delay:80ms] mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground sm:text-2xl sm:leading-relaxed">
+            I'm a software engineer at Visa in Austin, Texas, where I build
+            tools and automation for Kafka and Hadoop. I studied computer
+            science at UT Austin.
+          </p>
+          <div className="enter [animation-delay:160ms] mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg">
+            <a
+              href={RESUME_URL}
+              download
+              className="rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors hover:bg-accent"
+            >
+              Download resume
+            </a>
+            <a href={`mailto:${EMAIL}`} className="text-link">
+              Email
+            </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-link">
+              LinkedIn
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-link">
+              GitHub
+            </a>
           </div>
-          <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-  <div className="relative">
-    {/* Gradient Glow */}
-    <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-primary rounded-full blur-xl opacity-70"></div>
-    
-    {/* Profile Image Container */}
-    <div className="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full overflow-hidden border-4 border-white shadow-xl bg-muted">
-      <img
-        src="/profilePic.jpg"
-        alt="Professional portrait"
-        className="w-full h-full object-cover object-center"
-        style={{ 
-          imageRendering: 'auto' as const,
-          objectPosition: '50% 50%'
-        }}
-      />
-    </div>
-  </div>
-</div>
         </div>
-        <div className="flex justify-center mt-16 lg:mt-24 animate-bounce">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="rounded-full"
-            onClick={scrollToExperience}
-          >
-            <ArrowDownCircle size={36} className="text-primary" />
-          </Button>
-        </div>
+        <img
+          src="/profilePic.jpg"
+          alt="Bidhan Devkota"
+          className="enter-photo aspect-square w-full max-w-sm rounded-md object-cover object-[62%_50%] md:aspect-[4/5]"
+        />
       </div>
     </section>
   );

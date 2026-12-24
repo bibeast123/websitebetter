@@ -1,57 +1,62 @@
-
-import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
-
-const skillCategories = [
+const skills = [
   {
-    id: 1,
     name: "Languages",
-    skills: [
-      "Java", "Python", "TypeScript/JavaScript", "C/C++", 
-      "Kotlin", "HTML/CSS", "SQL"
-    ],
+    items: "Java, Python, C/C++, Kotlin, TypeScript, JavaScript, HTML/CSS, SQL",
   },
   {
-    id: 2,
-    name: "Frameworks & Libraries",
-    skills: [
-      "React", "Angular", "Node.js", "Flask/FastAPI", 
-      "TensorFlow", "pandas/NumPy"
-    ],
+    name: "Frameworks and libraries",
+    items:
+      "React, Angular, Node.js, Flask, FastAPI, Selenium, TensorFlow, pandas, NumPy, Matplotlib",
   },
   {
-    id: 3,
-    name: "Tools & Platforms",
-    skills: [
-      "Git", "Docker", "Salesforce", "Wireshark", "Tableau", "AWS", "Azure Databricks", 
-      "Kubernetes", "JIRA"
-    ],
+    name: "Platforms and tools",
+    items:
+      "Kafka, Hadoop, MySQL, Ambari, AWS, Azure Databricks, Kubernetes, Docker, Git",
   },
 ];
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-20 md:py-12">
-      <div className="section-container">
-        <h2 className="section-title">Technical Skills</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category) => (
-            <Card key={category.id} className="shadow-md h-full">
-              <CardContent className="pt-6">
-                <h3 className="text-xl font-bold mb-6 text-center text-primary">
-                  {category.name}
-                </h3>
-                <ul className="space-y-2">
-                  {category.skills.map((skill) => (
-                    <li key={skill} className="flex items-center">
-                      <span className="text-primary mr-2">•</span>
-                      <span className="font-medium">{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
+    <section id="background" className="wrap py-16 sm:py-24">
+      <h2 className="section-title">Background</h2>
+      <div className="space-y-12 sm:space-y-16">
+        <div className="split">
+          <h3 className="text-2xl">Education</h3>
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h4 className="text-xl">The University of Texas at Austin</h4>
+              <p className="text-muted-foreground">May 2025</p>
+            </div>
+            <p className="mt-2 leading-relaxed">
+              B.S. in Computer Science, Minor in Business. GPA: 3.82
+            </p>
+          </div>
+        </div>
+
+        <div className="split">
+          <h3 className="text-2xl">Leadership</h3>
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h4 className="text-xl">President, Nepali Student Association</h4>
+              <p className="text-muted-foreground">August 2023 – May 2025</p>
+            </div>
+            <p className="mt-2 max-w-2xl leading-relaxed">
+              Led a 15-member board organizing cultural, networking, and
+              fundraising events for 200+ members at UT Austin.
+            </p>
+          </div>
+        </div>
+
+        <div className="split">
+          <h3 className="text-2xl">Skills</h3>
+          <dl className="max-w-2xl space-y-6">
+            {skills.map((group) => (
+              <div key={group.name}>
+                <dt className="text-muted-foreground">{group.name}</dt>
+                <dd className="mt-1 text-lg leading-relaxed">{group.items}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
